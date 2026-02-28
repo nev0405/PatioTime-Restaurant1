@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  
+  <title>PatioTime Demo</title>
+  <style>
+    
+* { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Trebuchet MS", Helvetica, sans-serif;
+      line-height: 1.4;
+      color: #333;
+    }
+    a { text-decoration: none; }
+
+
+.homepage {
+      position: relative;
+      background: url('https://patiotime.loftocean.com/wp-content/uploads/2022/03/emanuel-ekstrom-3-4eMmRBXjA-unsplash.jpg')
+                  center/cover no-repeat;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    
+.contact-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 50px;
+      font-size: 14px;
+      color: #fff;
+      background: rgba(0,0,0,0.3);
+      position: absolute;
+      top: 0; left: 0; width: 100%;
+      z-index: 2;
+    }
+.contact-info div { display: flex; align-items: center; }
+.contact-info img { margin-right: 6px; }
+
+.homepage hr {
+      border: 0;
+      border-top: 1px solid rgba(255,255,255,0.5);
+      margin-top: 36px; 
+    }
+
+   
+.navigation-bar {
+  display: flex;
+  align-items: center;
+  padding: 20px 50px;
+  position: absolute;
+  top: 48px; 
+  left: 0; width: 100%;
+}
+
+/* Logo */
+.navigation-bar img {
+  width: 105px;
+  flex-shrink: 0;
+}
+
+
+.nav-links {
+  display: flex;
+  flex: 1;
+  justify-content: flex-end;  
+  gap: 2rem;
+  margin-right: 2rem;  
+  position: relative; /* Ensure the nav-links are positioned above other content */
+  z-index: 10;  
+   pointer-events: auto;     
+}
+
+
+.nav-links a {
+  color: #fff;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+
+.find-table {
+  padding: 8px 8px;
+  border: 2px solid #fff;
+  color: #fff;
+  font-weight: bold;
+}
+.find-table:hover {
+  background: #f45d01;
+  border-color: #f45d01;
+}
+
+
+    
+    .welcome-title {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 0 1rem;
+      z-index: 1;
+    }
+    .welcome-title h2 {
+      font-size: 1rem;
+      letter-spacing: 2px;
+      margin-bottom: .5rem;
+    }
+    .welcome-title h1 {
+      font-family: "Times New Roman", serif;
+      font-size: 3rem;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+    .welcome-title p {
+      font-size: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .welcome-title .button {
+      background: #f45d01;
+      padding: .75rem 1.5rem;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 4px;
+    }
+
+    main {
+      background: #fff;
+      color: #333;
+      padding: 2rem 50px;
+    }
+    .extention h3{
+            color:#f45d01;
+            padding-left: 100px;
+        }
+        .extention hr{
+            color: #f45d01;
+        }
+        .discover p{
+            font-family: "Times New Roman", serif;
+            font-size: 70px;
+            color: black;
+            padding-left:100px;
+            margin: 0;
+        }
+        .discover h4{
+            color: #424242;
+            padding-left:100px;
+            font-weight: lighter;
+        }
+        .discover-button{
+            background-color: #f45d01; 
+            padding: 10px 20px; 
+            color: white;
+            text-decoration: none; 
+            font-weight: bold; 
+            font-size: 16px; 
+            display: inline-block;
+            margin: 20px 20px 40px 20px;
+        }
+
+        
+        .menu {
+            display: flex;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 100px auto;
+            color: black;
+            padding: 0 50px;
+        }
+        .menu-column {
+            width: 30%;
+        }
+        .section-subtitle {
+            font-size: 14px;
+            color: #f45d01;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .section-title {
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        .menu-item {
+            margin-bottom: 30px;
+            text-align: left;
+        }
+        .menu-item h3 {
+            font-size: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+        }
+        .menu-item p {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+        .menu-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            margin-bottom: 80px;
+        }
+        .menu-buttons button {
+            border: 2px solid #000;
+            background: transparent;
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .menu-buttons button:hover {
+            background: #000;
+            color: #fff;
+        }
+        .food-philosophy {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 80px 50px;
+  gap: 80px;
+  position: relative;
+  background-color: #fff;
+}
+
+.images {
+  position: relative;
+  width: 400px;
+  height: 500px;
+}
+
+.image-large {
+  position: absolute;
+  top: 0;
+  left: 100px;
+  width: 300px;
+  z-index: 2;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+}
+
+.image-small {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 250px;
+  z-index: 1;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.text-content {
+  max-width: 450px;
+}
+
+.text-content h4 {
+  color: #c95b00;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.text-content h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.text-content p {
+  color: #333;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.learn-more {
+  display: inline-block;
+  padding: 12px 24px;
+  background-color: #f45d01;
+  color: #fff;
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 14px;
+  border: none;
+  
+}
+
+.learn-more:hover {
+  background-color: #c44700;
+}
+.visit-section {
+  padding: 80px 100px;
+  background-color: #fff;
+}
+
+.visit-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+.text-column {
+  flex: 1;
+  max-width: 500px;
+}
+
+.image-column {
+  display: flex;
+  gap: 20px;
+}
+
+.image-column img {
+  width: 100%;
+  
+}
+
+.btn {
+  display: inline-block;
+  background-color: #f45d01;
+  color: white;
+  padding: 12px 24px;
+  text-decoration: none;
+  font-weight: bold;
+  margin-top: 20px;
+}
+.hero {
+      position: relative;
+      height: 50vh;
+      background: url('https://patiotime.loftocean.com/wp-content/uploads/2022/03/alaksiej-carankievic-JBDYs80RTcs-unsplash.jpg') no-repeat center center/cover;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .reservation-content {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .reservation-content h3 {
+      color:#c44700;
+      font-size: 20px;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    .reservation-content h2 {
+      font-size: 48px;
+      margin: 10px 0 30px;
+    }
+
+    .reservation-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .reservation-form select,
+    .reservation-form input[type="date"],
+    .reservation-form input[type="time"] {
+      padding: 10px;
+      font-size: 14px;
+      background-color: #111;
+      border: 1px solid #333;
+      color: white;
+    }
+
+    .reservation-form button {
+      background-color: orange;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .reservation-content p {
+      font-size: 12px;
+      margin-top: 10px;
+      color: #ccc;
+    }
+
+    footer {
+      background-color: #0c0c0c;
+      padding: 60px 40px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      text-align: left;
+    }
+
+    .footer-column {
+      flex: 1 1 220px;
+      margin: 20px;
+    }
+
+    .footer-column h3 {
+      margin-bottom: 15px;
+    }
+
+    .footer-column p {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 8px;
+      
+    }
+
+    .newsletter input[type="email"] {
+      padding: 10px;
+      width: 100%;
+      background-color: #111;
+      border: 1px solid #333;
+      color: white;
+      margin-bottom: 10px;
+    }
+
+    .newsletter input[type="submit"] {
+      padding: 10px;
+      background-color: orange;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+
+    .privacy-checkbox {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .privacy-checkbox label {
+      margin-left: 5px;
+      font-size: 12px;
+    }
+
+    .footer-bottom {
+      background-color: #0c0c0c;
+      color: #666;
+      text-align: center;
+      font-size: 12px;
+      padding: 15px;
+      border-top: 1px solid #222;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="homepage">
+    
+    <div class="contact-info">
+      <div>
+        <img src="https://cdn-icons-png.flaticon.com/128/10391/10391990.png" width="25">Silk St, Barbican, London EC2Y 8DS, UK
+      </div>
+      <div>
+        <img src="https://cdn-icons-png.flaticon.com/128/15429/15429164.png" width="25">+39‑055‑123456 
+        <img src="https://cdn-icons-png.flaticon.com/128/13678/13678050.png" width="25" >booking@patiotime.com
+      </div>
+    </div>
+    <hr>
+
+    
+    <div class="navigation-bar">
+      <img src="https://patiotime.loftocean.com/wp-content/uploads/2022/04/pt-logo.svg" alt="PatioTime Logo">
+      <div class="nav-links">
+        <a href="patio1.html">Home</a>
+        <a href="aboutus.html">About Us</a>
+        <a href="contactus.html">Contact Us</a>
+      </div>
+      <a href="#" class="find-table">Find a Table</a>
+    </div>
+
+    
+    <div class="welcome-title">
+      <h2>WELCOME TO PATIOTIME</h2>
+      <h1>Delicious Food & Wonderful<br>Eating Experience</h1>
+      <p>We Serve Food, Harmony, & Laughter Since 1998</p>
+      <a href="#" class="button">VIEW FULL MENUS</a>
+    </div>
+  </div>
+
+  <div class="extention">
+    <br><br><br><br><br><br>
+
+    <div style="display: flex; align-items: center;">
+        <h3 style="margin-right: 15px;">REFRESH YOUR TASTE BUDS</h3>
+        <hr style="border: 0; border-top: 2px solid #f45d01; width: 1.8cm; margin: 0;">
+    </div> 
+
+    <div style="padding: 50px 100px;">
+        <p style="font-family: 'Times New Roman', serif; font-size: 70px; color: black; margin: 0;">
+            Enjoy An Exceptional<br>Journey of Taste
+        </p>
+
+        <div style="display: flex; align-items: flex-start; gap: 50px; margin-top: 20px;">
+            <div style="flex: 1;">
+                <h4 style="color: #424242; font-weight: lighter; margin: 0;">
+                    We see our customers as invited guests to a party, and we are the hosts. It’s 
+                    <br>our job every day to make every important aspect of the customer experience 
+                    <br>a little bit better.
+                </h4>
+                <div class="discover-button">
+                    DISCOVER MORE
+                </div>
+                <div style="margin-top: 20px;">
+                    <img src="https://patiotime.loftocean.com/wp-content/uploads/2022/03/davide-cantelli-jpkfc5_d-DI-unsplash-1024x683.jpg" 
+                         alt="Plate of food" 
+                         style="width: 100%; max-width: 700px; height: auto;">
+                </div>
+            </div>
+
+            <div style="flex: 1; text-align: right;">
+                <img src="https://patiotime.loftocean.com/wp-content/uploads/2022/03/img-10-768x1152.jpg" 
+                     alt="Person cutting food" 
+                     style="max-width: 80%; height: auto;">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<section class="menu">
+    <div class="menu-column">
+        <h4 class="section-subtitle">Fresh Taste Buds</h4>
+        <h2 class="section-title">Starters</h2>
+
+        <div class="menu-item">
+            <h3>Purple Corn Tostada <span>$36</span></h3>
+            <p>Ricotta, goat cheese, beetroot and datterini.</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Bruno's Scribble <span>$30</span></h3>
+            <p>Culatello, Spalla Cotta, Mortadella, Culacciona.</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Fresh Oysters Dozen <span>$59</span></h3>
+            <p>Our selection of fresh oysters, limes.</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Wild Mushroom Arancini <span>$18</span></h3>
+            <p>Porcini purée, parmesan, basil.</p>
+        </div>
+    </div>
+
+    <div class="menu-column">
+        <h4 class="section-subtitle">Top Rated Dishes</h4>
+        <h2 class="section-title">Main Dishes</h2>
+
+        <div class="menu-item">
+            <h3>Crispy Skin Chicken <span>$33</span></h3>
+            <p>Ricotta, radicchio, prosciutto salad, cabernet.</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Flank Steak <span>$35</span></h3>
+            <p>Served medium rare, salad, mushroom sauce.</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Ebony Fillet Steak <span>$58</span></h3>
+            <p>Truffle mash, pepper sauce.</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Fish & Chips <span>$33</span></h3>
+            <p>Atlantic cod fillet, chips, salad, tartare, lemon.</p>
+        </div>
+    </div>
+
+    <div class="menu-column">
+        <h4 class="section-subtitle">Drink & Wines</h4>
+        <h2 class="section-title">Beverage</h2>
+
+        <div class="menu-item">
+            <h3>Prickly Pear Tonic <span>$12</span></h3>
+            <p>Prickly Pear, Chancaca, Key Lime, and Tonic</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Tommy's Margarita <span>$13</span></h3>
+            <p>Tequila, fresh lime juice, and orange liqueur</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Chicha Morada <span>$12</span></h3>
+            <p>Purple Corn, Pineapple, Apple, Cinnamon</p>
+        </div>
+
+        <div class="menu-item">
+            <h3>Better Boy <span>$10</span></h3>
+            <p>Tomato, Salt, Black Pepper, Lemon</p>
+        </div>
+    </div>
+</section>
+
+<div class="menu-buttons">
+    <button>Browse Menus</button>
+    <button>Order Online</button>
+</div>
+<section class="food-philosophy">
+  <div class="images">
+    <img src="https://patiotime.loftocean.com/wp-content/uploads/2022/03/klara-kulikova-gXmCinze3k8-unsplash-370x555.jpg" class="image-small" alt="Dining table">
+    <img src="https://patiotime.loftocean.com/wp-content/uploads/2022/03/chef-1-550x687.jpg" class="image-large" alt="Chef preparing food">
+  </div>
+  <div class="text-content">
+    <div style="display: flex; align-items: center;">
+      <h3 style="margin-right: 15px; color: #f45d01;">QUALITY & BALANCE</h3>
+      <hr style="border: 0; border-top: 2px solid #f45d01; width: 1.8cm; margin: 0;">
+    </div>
+    
+
+    <h2 style="font-family: 'Times New Roman', serif; font-size: 50px; color: black; margin: 0; font-weight: normal; "> OUR FOOD PHILOSOPHY </h2>
+    <p>
+      Simple and balanced. Alexander Petillo brings together flavors and specialties from Italy and beyond to create his own culinary world, full of surprising artistry.
+    </p>
+    <a href="#" class="learn-more">LEARN MORE</a>
+  </div>
+</section>
+<section class="visit-section">
+  <div class="visit-container" style="display: flex; justify-content: flex-end;">
+    <!-- Text Column -->
+    <div class="text-column" style="text-align: right;">
+      <div style="display: flex; align-items: center; justify-content: flex-end;">
+        <h3 style="margin-right: 20px; color: #f45d01;">RIGHT HERE WAITING</h3>
+        <hr style="border: 0; border-top: 2px solid #f45d01; width: 1.8cm; margin: 0;">
+      </div>
+      <h2 class="title" style="font-family: 'Times New Roman', serif; font-size: 50px; color: black; margin: 0; font-weight: normal;">VISIT OUR RESTAURANT</h2>
+      <p class="description">
+        We see our customers as invited guests to a party, and we are the hosts. <br>
+        Piazza della Signoria, 1050122 <br>
+        Firenze, Italy<br>
+        M: <a href="mailto:booking@patiotime.com">booking@patiotime.com</a><br>
+        T: +39 055 1234567
+      </p>
+      <a href="#" class="btn">GET DIRECTIONS</a>
+    </div>
+
+    <!-- Image Column -->
+    <div class="image-column">
+      <img src="https://patiotime.loftocean.com/wp-content/uploads/2022/03/klara-kulikova-f3ICj3QJkQA-unsplash-370x555.jpg" height="500px" width="500px"/>
+      <img src="https://patiotime.loftocean.com/wp-content/uploads/2022/03/img-8-2-370x500.jpg" height="450px" width="455px" />
+    </div>
+  </div>
+</section>
+
+<br><br><br><br>
+
+<div class="hero">
+  <div class="overlay"></div>
+  <div class="reservation-content">
+    <h3>⸻ ONLINE RESERVATION ⸻</h3>
+    <h2 style="font-family: 'Times New Roman', serif; font-size: 50px; color: white; margin: 0; font-weight: normal;" >BOOK A TABLE</h2>
+    <form class="reservation-form">
+      <select>
+        <option>1 Person</option>
+        <option>2 Persons</option>
+        <option>3 Persons</option>
+      </select>
+      <input type="date" value="2025-05-10">
+      <input type="time" value="09:00">
+      <button type="submit">BOOK NOW</button>
+    </form>
+    <p>*Powered by OpenTable</p>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-column" style="color: #fff;">
+    <h3>Patio.Time</h3>
+    <p>Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut.</p>
+    <p>📱 Instagram | Facebook | YouTube</p>
+  </div>
+
+  <div class="footer-column" style="color: #fff;">
+    <h3>WORKING HOURS</h3>
+    <p>Monday - Friday: 09:00 - 22:00</p>
+    <p>Saturday: 11:00 - 00:00</p>
+    <p>Sunday: 11:00 - 23:00</p>
+    <p>* Happy hour: 17:00 - 21:00</p>
+  </div>
+
+  <div class="footer-column" style="color: #fff;">
+    <h3>OUR ADDRESS</h3>
+    <p>📍 Silk St, Barbican, London EC2Y 8DS, UK</p>
+    <p>📞 +39-055-123456</p>
+    <p>✉️ booking@patiotime.com</p>
+  </div>
+
+  <div class="footer-column newsletter" style="color: #fff;">
+    <h3>NEWSLETTER</h3>
+    <p>Receive the latest news from us.</p>
+    <input type="email" placeholder="Your Email Address">
+    <div class="privacy-checkbox">
+      <input type="checkbox" id="privacy">
+      <label for="privacy">I agree to the Privacy Policy</label>
+    </div>
+    <input type="submit" value="→">
+  </div>
+</footer>
+
+<div class="footer-bottom" style="color: #fff;">
+  &copy; Copyright PatioTime WordPress Theme for Restaurant & Cafe. | PRIVACY | TERM OF USE | POLICY
+</div>
+
+</body>
+</html>
